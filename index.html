@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AxiTrust Partnership Intelligence Platform — Alliances Strategy</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet">
+<style>
+  /* PREMIUM DARK THEME CONFIGURATION VARIABLES */
+  :root {
+    --bg:                        #060b18;
+    --color-background-primary:  #060b18;
+    --color-background-secondary:#0c1425;
+    --color-border-secondary:    rgba(0, 224, 184, 0.4);
+    --color-border-tertiary:     rgba(28, 46, 76, 0.8);
+    --color-text-primary:        #dce8f5;
+    --color-text-secondary:      #7d96b4;
+    --font-sans:                 'Bricolage Grotesque', sans-serif;
+    --font-mono:                 'IBM Plex Mono', monospace;
+    --border-radius-md:          8px;
+    --border-radius-lg:          12px;
+    
+    --accent:    #00e0b8;
+    --adim:      rgba(0,224,184,0.1);
+    --aglow:     rgba(0,224,184,0.22);
+    --orange:    #ff5c36;
+    --yellow:    #f5c842;
+    --t3:        #3d5169;
+  }
+
+  h2.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  /* BASE STYLES ACCORDING TO THEME DEFINITIONS */
+  body { background: var(--color-background-primary); color: var(--color-text-primary); font-family: var(--font-sans); min-height: 100vh; overflow-x: hidden; }
+  body::before { content:''; position:fixed; inset:0; background-image:linear-gradient(rgba(0,224,184,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,224,184,.025) 1px,transparent 1px); background-size:48px 48px; pointer-events:none; z-index:0; }
+  
+  .app { display: flex; flex-direction: column; gap: 0; min-height: 100vh; position: relative; z-index: 1; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 0.5px solid var(--color-border-tertiary); background: rgba(6,11,24,.96); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(14px); }
+  .logo { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; letter-spacing: -0.3px; }
+  .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+  .nav-tabs { display: flex; gap: 4px; }
+  .nav-tab { padding: 8px 16px; font-size: 13px; border: 0.5px solid transparent; border-radius: var(--border-radius-md); cursor: pointer; color: var(--color-text-secondary); background: transparent; transition: all 0.15s; font-family: var(--font-sans); font-weight: 500; }
+  .nav-tab.active { background: var(--adim); color: var(--accent); border-color: var(--color-border-secondary); font-weight: 600; }
+  .nav-tab:hover:not(.active) { background: var(--color-background-secondary); color: var(--color-text-primary); }
+  .topbar-right { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--color-text-secondary); font-family: var(--font-mono); }
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .main { display: flex; flex-direction: column; padding: 24px 20px; max-width: 1300px; margin: 0 auto; width: 100%; }
+  .tab-panel { display: none; width: 100%; }
+  .tab-panel.active { display: flex; flex-direction: column; animation: fadeUp 0.3s ease; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* OVERVIEW TAB */
+  .metrics-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 0 0 24px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .metric-card { background: var(--color-background-secondary); border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 18px; }
+  .metric-label { font-size: 11px; font-family: var(--font-mono); color: var(--color-text-secondary); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .metric-value { font-size: 26px; font-weight: 700; color: var(--accent); font-family: var(--font-mono); }
+  .metric-delta { font-size: 11px; color: var(--color-text-secondary); margin-top: 6px; }
+  .metric-delta.up { color: var(--accent); }
+  .metric-delta.warn { color: var(--yellow); }
+
+  /* PIPELINE SECTION */
+  .section-header { display: flex; align-items: center; justify-content: space-between; padding: 24px 0 16px; }
+  .section-title { font-size: 20px; font-weight: 700; letter-spacing: -0.5px; }
+  .section-sub { font-size: 13px; color: var(--color-text-secondary); }
+  .pill { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; font-family: var(--font-mono); }
+  .pill-green { background: rgba(0, 224, 184, 0.12); color: var(--accent); border: 1px solid var(--color-border-secondary); }
+  .pill-amber { background: rgba(245, 200, 66, 0.12); color: var(--yellow); border: 1px solid rgba(245, 200, 66, 0.3); }
+  .pill-blue { background: rgba(58, 138, 232, 0.12); color: var(--color-text-primary); border: 1px solid rgba(58, 138, 232, 0.3); }
+  .pill-gray { background: var(--color-background-secondary); color: var(--color-text-secondary); border: 1px solid var(--color-border-tertiary); }
+  .pill-red { background: rgba(255, 92, 54, 0.12); color: var(--orange); border: 1px solid rgba(255, 92, 54, 0.3); }
+
+  .pipeline-board { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; padding: 0 0 24px; }
+  .pipeline-col { display: flex; flex-direction: column; gap: 10px; }
+  .pipeline-col-header { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--color-text-secondary); padding: 10px 12px; border-radius: var(--border-radius-md); background: var(--color-background-secondary); border: 1px solid var(--color-border-tertiary); display: flex; align-items: center; justify-content: space-between; text-transform: uppercase; letter-spacing: 0.05em; }
+  .pipeline-col-count { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: 4px; font-size: 10px; padding: 1px 6px; color: var(--accent); }
+  .partner-card { background: var(--color-background-secondary); border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 14px; cursor: pointer; transition: all 0.15s ease; }
+  .partner-card:hover { border-color: var(--color-border-secondary); background: linear-gradient(135deg, var(--color-background-secondary), rgba(0,224,184,.02)); transform: translateY(-1px); }
+  .partner-card.selected { border-color: var(--accent); box-shadow: 0 0 12px var(--aglow); background: rgba(0, 224, 184, 0.02); }
+  .pc-name { font-size: 14px; font-weight: 700; margin-bottom: 4px; color: var(--color-text-primary); }
+  .pc-type { font-size: 11px; font-family: var(--font-mono); color: var(--color-text-secondary); margin-bottom: 12px; }
+  .pc-score-bar { height: 4px; background: rgba(255,255,255,0.06); border-radius: 99px; margin-bottom: 8px; overflow: hidden; }
+  .pc-score-fill { height: 100%; border-radius: 99px; }
+  .pc-meta { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--color-text-secondary); font-family: var(--font-mono); }
+
+  /* PARTNER DETAIL PANEL */
+  .detail-panel { display: none; border: 1px solid var(--color-border-secondary); background: rgba(12, 20, 37, 0.6); border-radius: var(--border-radius-lg); padding: 24px; margin-top: 12px; backdrop-filter: blur(10px); }
+  .detail-panel.open { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; animation: fadeUp 0.2s ease; }
+  .detail-section { display: flex; flex-direction: column; gap: 16px; }
+  .detail-section-title { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; border-bottom: 1px solid var(--color-border-tertiary); padding-bottom: 8px; }
+  .score-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .score-item { display: flex; flex-direction: column; gap: 4px; }
+  .score-item-label { font-size: 11px; color: var(--color-text-secondary); }
+  .score-item-bar { height: 4px; background: rgba(255,255,255,0.05); border-radius: 99px; overflow: hidden; }
+  .score-item-fill { height: 100%; border-radius: 99px; }
+  .score-item-val { font-size: 11px; font-family: var(--font-mono); font-weight: 600; color: var(--accent); }
+  .outreach-timeline { display: flex; flex-direction: column; gap: 12px; padding-left: 6px; }
+  .timeline-item { display: flex; gap: 14px; align-items: flex-start; font-size: 13px; position: relative; }
+  .timeline-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; position: relative; z-index: 2; }
+  .timeline-dot.done { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+  .timeline-dot.pending { background: var(--t3); border: 1px solid var(--color-border-tertiary); }
+  .timeline-content { display: flex; flex-direction: column; gap: 2px; }
+  .timeline-title { font-weight: 600; color: var(--color-text-primary); }
+  .timeline-date { font-size: 11px; font-family: var(--font-mono); color: var(--color-text-secondary); }
+  .action-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  .action-btn { padding: 8px 16px; font-size: 12px; border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); cursor: pointer; background: var(--color-background-primary); color: var(--color-text-secondary); font-weight: 600; transition: all 0.15s; font-family: var(--font-sans); }
+  .action-btn.primary { background: var(--adim); color: var(--accent); border-color: var(--color-border-secondary); }
+  .action-btn:hover { background: var(--color-background-secondary); color: var(--color-text-primary); border-color: var(--color-text-secondary); }
+  .action-btn.primary:hover { background: var(--accent); color: var(--color-background-primary); box-shadow: 0 0 14px var(--aglow); }
+
+  /* SCORING TAB */
+  .scoring-layout { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 32px; padding: 12px 0; }
+  .scoring-left { padding: 0; }
+  .scoring-right { padding: 0; }
+  .weight-row { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .weight-label { font-size: 13px; color: var(--color-text-primary); width: 140px; flex-shrink: 0; }
+  .weight-slider { flex: 1; appearance: none; height: 4px; background: var(--color-border-tertiary); border-radius: 2px; outline: none; }
+  .weight-slider::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; background: var(--accent); border-radius: 50%; cursor: pointer; border: 2px solid var(--color-background-primary); }
+  .weight-val { font-size: 12px; font-family: var(--font-mono); font-weight: 600; color: var(--accent); width: 32px; text-align: right; }
+  .radar-container { position: relative; height: 280px; background: var(--color-background-secondary); border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 16px; }
+  .score-table { width: 100%; font-size: 13px; border-collapse: collapse; }
+  .score-table th { font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--color-border-tertiary); }
+  .score-table td { padding: 12px; border-bottom: 1px solid rgba(28,46,76,0.4); vertical-align: middle; color: var(--color-text-secondary); }
+  .score-table tr:hover td { background: rgba(255,255,255,0.01); }
+  .rank-badge { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; }
+
+  /* FRAMEWORK TAB */
+  .framework-layout { display: flex; flex-direction: column; gap: 0; padding: 12px 0; }
+  .framework-stage { background: var(--color-background-secondary); border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); margin-bottom: 14px; overflow: hidden; transition: border-color 0.15s; }
+  .framework-stage:hover { border-color: rgba(0,224,184,0.2); }
+  .framework-stage-header { display: flex; align-items: center; gap: 16px; padding: 16px; cursor: pointer; }
+  .stage-num { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 13px; font-weight: 700; flex-shrink: 0; }
+  .stage-title { font-size: 15px; font-weight: 700; flex: 1; color: var(--color-text-primary); }
+  .stage-duration { font-size: 11px; font-family: var(--font-mono); color: var(--color-text-secondary); background: rgba(255,255,255,0.04); padding: 2px 8px; border-radius: 4px; border: 0.5px solid var(--color-border-tertiary); }
+  .stage-expand { font-size: 14px; color: var(--color-text-secondary); transition: transform 0.2s; font-family: var(--font-mono); }
+  .stage-body { display: none; padding: 0 16px 16px; border-top: 1px solid var(--color-border-tertiary); background: rgba(6,11,24,0.3); }
+  .stage-body.open { display: block; padding-top: 16px; }
+  .stage-body ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .stage-body li { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--color-text-secondary); line-height: 1.5; }
+  .stage-body li::before { content: '→'; color: var(--accent); font-family: var(--font-mono); flex-shrink: 0; }
+  .deliverable-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+  .deliverable-card { background: var(--color-background-secondary); border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 16px; }
+  .deliverable-icon { font-size: 20px; margin-bottom: 8px; color: var(--accent); }
+  .deliverable-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; color: var(--color-text-primary); }
+  .deliverable-desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+
+  /* OUTREACH TAB */
+  .outreach-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 12px 0; }
+  .outreach-left { padding: 0; }
+  .outreach-right { padding: 0; }
+  .template-selector { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .tmpl-btn { padding: 6px 14px; font-size: 12px; border: 1px solid var(--color-border-tertiary); border-radius: 99px; cursor: pointer; background: var(--color-background-secondary); color: var(--color-text-secondary); transition: all 0.15s; font-family: var(--font-sans); font-weight: 500; }
+  .tmpl-btn.active { background: var(--adim); color: var(--accent); border-color: var(--color-border-secondary); font-weight: 600; }
+  .email-compose { border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden; background: var(--color-background-secondary); }
+  .email-field { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--color-border-tertiary); font-size: 13px; }
+  .email-field-label { color: var(--color-text-secondary); width: 50px; flex-shrink: 0; font-family: var(--font-mono); text-transform: uppercase; font-size: 11px; }
+  .email-field-value { font-weight: 600; color: var(--color-text-primary); }
+  .email-body { padding: 16px; font-size: 13px; line-height: 1.7; color: var(--color-text-primary); min-height: 240px; }
+  .email-body span.highlight { background: var(--adim); color: var(--accent); border-radius: 4px; padding: 2px 6px; font-weight: 600; border: 0.5px solid rgba(0,224,184,0.2); }
+  .personalization-tags { display: flex; flex-direction: column; gap: 10px; }
+  .ptag-row { display: flex; align-items: center; gap: 12px; }
+  .ptag-key { font-size: 10px; font-family: var(--font-mono); background: rgba(255,255,255,0.04); border: 0.5px solid var(--color-border-tertiary); border-radius: 4px; padding: 4px 8px; color: var(--accent); width: 140px; flex-shrink: 0; }
+  .ptag-val { font-size: 13px; flex: 1; }
+  .ptag-val input { width: 100%; font-size: 13px; border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 6px 12px; background: var(--color-background-secondary); color: var(--color-text-primary); outline: none; transition: border-color 0.15s; }
+  .ptag-val input:focus { border-color: var(--color-border-secondary); }
+  .sequence-step { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(28,46,76,0.4); }
+  .sequence-step:last-child { border-bottom: none; }
+  .seq-day { font-family: var(--font-mono); font-size: 11px; color: var(--accent); width: 52px; flex-shrink: 0; background: var(--adim); padding: 2px 6px; border-radius: 4px; text-align: center; font-weight: 600; }
+  .seq-label { font-size: 13px; font-weight: 600; flex: 1; color: var(--color-text-primary); }
+  .seq-channel { font-size: 11px; font-family: var(--font-mono); color: var(--color-text-secondary); background: rgba(255,255,255,0.04); padding: 2px 8px; border-radius: 4px; border: 0.5px solid var(--color-border-tertiary); }
+  .seq-status { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .seq-status.done { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+  .seq-status.next { background: var(--yellow); box-shadow: 0 0 8px var(--yellow); }
+  .seq-status.pending { background: var(--t3); }
+
+  /* SYSTEM DESCRIPTIVE FOOTER */
+  .system-prompt-strip { background: var(--adim); border: 1px solid var(--color-border-secondary); border-radius: var(--border-radius-lg); padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; box-shadow: 0 0 14px rgba(0,224,184,0.05); }
+  .strip-label { font-family: var(--font-mono); font-size: 11px; color: var(--accent); font-weight: 600; letter-spacing: 0.05em; }
+  .strip-desc { font-size: 12px; color: var(--color-text-secondary); font-weight: 500; }
+
+  @media(max-width: 960px) {
+    .scoring-layout, .outreach-layout { grid-template-columns: 1fr; gap: 24px; }
+    .metrics-row { grid-template-columns: 1fr 1fr; }
+    .pipeline-board { grid-template-columns: repeat(3, 1fr); }
+    .deliverable-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media(max-width: 640px) {
+    .metrics-row, .pipeline-board, .deliverable-grid, .detail-panel.open { grid-template-columns: 1fr; }
+    .topbar { flex-direction: column; gap: 12px; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="topbar">
+    <div style="display:flex; align-items:center; gap:24px; width: 100%; justify-content: space-between; flex-wrap: wrap;">
+      <div class="logo">
+        <div class="logo-dot"></div>
+        <span>AxiTrust <span style="color:var(--color-text-secondary);font-weight:400">/ Partnerships Architecture</span></span>
+      </div>
+      <div class="nav-tabs">
+        <button class="nav-tab active" onclick="switchTab('pipeline')">Pipeline Hub</button>
+        <button class="nav-tab" onclick="switchTab('scoring')">Strategic Scoring</button>
+        <button class="nav-tab" onclick="switchTab('outreach')">Outreach Sequence</button>
+        <button class="nav-tab" onclick="switchTab('framework')">Reusable Framework</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <!-- EXPLICIT MODULES SELECTOR INSTRUCTION STRIP -->
+    <div class="system-prompt-strip">
+      <span class="strip-label">🔍 PARTNERSHIP EXECUTION APP v1.0</span>
+      <span class="strip-desc">💡 CLICK NAVIGATION TABS IN HEADER ABOVE TO TOGGLE ACTIVE SYSTEM ENGINE STAGES LIVE</span>
+    </div>
+
+    <!-- PIPELINE TAB -->
+    <div class="tab-panel active" id="tab-pipeline">
+      <div class="metrics-row">
+        <div class="metric-card">
+          <div class="metric-label">Total Pipeline Value</div>
+          <div class="metric-value">₹4.2 Cr</div>
+          <div class="metric-delta up">↑ 3 new accounts this month</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Insurance Partners</div>
+          <div class="metric-value">6</div>
+          <div class="metric-delta up">↑ 2 currently in negotiation</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Avg. Strategic Fit Score</div>
+          <div class="metric-value">73<span style="font-size:14px; color:var(--color-text-secondary)">/100</span></div>
+          <div class="metric-delta">across all tracked entities</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Outreach Response Rate</div>
+          <div class="metric-value">38<span style="font-size:14px; color:var(--color-text-secondary)">%</span></div>
+          <div class="metric-delta warn">↓ system baseline target 45%</div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div>
+          <div class="section-title">Strategic Alliance Pipeline Board</div>
+          <div class="section-sub" style="margin-top:2px;">Select any corporate card below to populate the live scoring analysis and outreach metrics panel</div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span class="pill pill-blue">Insurance <span style="margin-left:4px;font-weight:400">6</span></span>
+          <span class="pill pill-green">Fintech <span style="margin-left:4px;font-weight:400">4</span></span>
+          <span class="pill pill-amber">HR Tech <span style="margin-left:4px;font-weight:400">2</span></span>
+          <span class="pill pill-gray">Other <span style="margin-left:4px;font-weight:400">2</span></span>
+        </div>
+      </div>
+
+      <div class="pipeline-board">
+        <div class="pipeline-col">
+          <div class="pipeline-col-header">Identified <span class="pipeline-col-count">4</span></div>
+          <div class="partner-card" id="pc-1" onclick="selectPartner(1)">
+            <div class="pc-name">Digit Insurance</div>
+            <div class="pc-type">Insurance · General</div>
+            <div class="pc-score-bar"><div class="pc-score-fill" style="width:81%;background:var(--accent);"></div></div>
+            <div class="pc-meta"><span>Fit: 81</span><span class="pill pill-blue" style="font-size:10px;padding:2px 6px;">Insurance</span></div>
+          </div>
+          <div class="partner-card" id="pc-2" onclick="selectPartner(2)">
+            <div class="pc-name">Acko General</div>
+            <div class="pc-type">Insurance · Digital Carrier</div>
+            <div class="pc-score-bar"><div class="pc-score-fill" style="width:75%;background:var(--accent);"></div></div>
+            <div class="pc-meta"><span>Fit: 75</span><span class="pill pill-blue" style="font-size:10px;padding:2px 6px;">Insurance</span></div>
+          </div>
+          <div class="partner-card" id="pc-3" onclick="selectPartner(3)">
+            <div class="pc-name">Navi Technologies</div>
+            <div class="pc-type">Fintech · Ecosystem Platform</div>
+            <div class="pc-score-bar"><div class="pc-score-fill" style="width:68%;background:rgba(58,138,232,0.8);"></div></div>
+            <div class="pc-meta"><span>Fit: 68</span><span class="pill pill-green" style="font-size:10px;padding:2px 6px;">Fintech</span></div>
+          </div>
+          <div class="partner-card" id="pc-4" onclick="selectPartner(4)">
+            <div class="pc-name">Keka HR</div>
+            <div class="pc-type">HR Tech · Payroll Hub</div>
+            <div class="pc-score-bar"><div class="pc-score-fill" style="width:62%;background:var(--yellow);"></div></div>
+            <div class="pc-meta"><span>Fit: 62</span><span class="pill pill-amber" style="font-size:10px;padding:2px 6px;">HR Tech</span></div>
+          </div>
+        </div>
+        <div class="pipeline-col">
+          <div class="pipeline-col-header">Contacted <span class="pipeline-col-count">3</span></div>
+          <div class="partner-card" id="pc-5" onclick="selectPartner(5)">
+            <div class="pc-name">Bajaj Allianz</div>
+            <div class="pc-type">Insurance · Multi-Line</div>
+            <div class="pc-score-bar"><div class="pc-score-fill" style="width:88%;background:var(--accent);"></div></div>
+            <div class="pc-meta"><span>Fit: 88</span><span class="pill pill-blue" style="font-size:10px;padding:2px 6px;">Insurance</span></div>
+          </div>
+          <div class="partner-card" id="pc-6" onclick="selectPartner(6)">
+            <div class="pc-name">Razorpay</div>
+            <div class="pc-type">Fintech · Merchant Gateway</div>
+            <div class="pc-score-bar"><div class="pc-score-fill" style="width:72%;background:rgba(58,138,232,0.8);"></div></div>
+            <div class="pc-meta"><span>Fit: 72</span><span class="pill pill-green" style="font-size:10px;padding:2px 6px;">Fintech</span></div>
+          </div>
+          <div class="partner-card" id="pc-7" onclick="selectPartner(7)">
+            <div class="pc-name">Darwinbox</div>
+            <div class="pc-type">HR Tech · Enterprise HCM</div>
+            <div class="pc-score-bar"><div class="pc-score-fill" style="width:65%;background:var(--yellow);"></div></div>
+            <div class="pc-meta"><span>Fit: 65</span><span class="pill pill-amber" style="font-size:10px;padding:2px 6px;">HR Tech</span></div>
+          </div>
+        </div>
+        <div class="pipeline-col">
+          <div class="pipeline-col-header">In Discussion <span class="pipeline-col-count">3</span></div>
+          <div class="partner-card" id="pc-8" onclick="selectPartner(8)">
+            <div class="pc-name">HDFC Ergo</div>
+            <div class="pc-type">Insurance · Health & Motor</div>
+            <div class="pc-score-bar"><div class="pc-score-fill" style="width:85%;background:var(--accent);"></div></div>
+            <div class="pc-meta"><span>Fit: 85</span><span class="pill pill-blue" style="font-size:10px;padding:2px 6px;">Insurance</span></div>
+          </div>
+          <div class="partner-card" id="pc-9" onclick="selectPartner(9)">
+            <div class="pc-name">Policybazaar</div>
+            <div class="pc-type">Insurance · Aggregator</div>
+            <div class="pc-score-bar"><div class="pc-score-fill" style="width:79%;background:var(--accent);"></div></div>
+            <div class="pc-meta"><span>Fit: 79</span><span class="pill pill-blue" style="font-size:10px;padding:2px 6px;">Insurance</span></div>
+          </div>
+          <div class="partner-card" id="pc-10" onclick="selectPartner(10)">
+            <div class="pc-name">Groww</div>
+            <div class="pc-type">Fintech · Wealth Retail</div>
+            <div class="pc-score-bar"><div class="pc-score-fill" style="width:71%;background:rgba(58,138,232,0.8);"></div></div>
+            <div class="pc-meta"><span>Fit: 71</span><span class="pill pill-green" style="font-size:10px;padding:2px 6px;">Fintech</span></div>
+          </div>
+        </div>
+        <div class="pipeline-col">
+          <div class="pipeline-col-header">Negotiating <span class="pipeline-col-count">2</span></div>
+          <div class="partner-card" id="pc-11" onclick="selectPartner(11)">
+            <div class="pc-name">ICICI Lombard</div>
+            <div class="pc-type">Insurance · Tier 1 General</div>
+            <div class="pc-score-bar"><div class="pc-score-fill" style="width:91%;background:var(--accent);"></div></div>
+            <div class="pc-meta"><span>Fit: 91</span><span class="pill pill-blue" style="font-size:10px;padding:2px 6px;">Insurance</span></div>
+          </div>
+          <div class="partner-card" id="pc-12" onclick="selectPartner(12)">
+            <div class="pc-name">Zoho Payroll</div>
+            <div class="pc-type">HR Tech · SME Suite</div>
+            <div class="pc-score-bar"><div class="pc-score-fill" style="width:69%;background:var(--yellow);"></div></div>
+            <div class="pc-meta"><span>Fit: 69</span><span class="pill pill-amber" style="font-size:10px;padding:2px 6px;">HR Tech</span></div>
+          </div>
+        </div>
+        <div class="pipeline-col">
+          <div class="pipeline-col-header">Active Partner <span class="pipeline-col-count">2</span></div>
+          <div class="partner-card" id="pc-13" onclick="selectPartner(13)">
+            <div class="pc-name">Star Health</div>
+            <div class="pc-type">Insurance · Health Special</div>
+            <div class="pc-score-bar"><div class="pc-score-fill" style="width:89%;background:var(--accent);"></div></div>
+            <div class="pc-meta"><span>Fit: 89</span><span class="pill pill-green" style="font-size:10px;padding:2px 6px;">Live</span></div>
+          </div>
+          <div class="partner-card" id="pc-14" onclick="selectPartner(14)">
+            <div class="pc-name">PhonePe</div>
+            <div class="pc-type">Fintech · Embedded Brokers</div>
+            <div class="pc-score-bar"><div class="pc-score-fill" style="width:83%;background:var(--accent);"></div></div>
+            <div class="pc-meta"><span>Fit: 83</span><span class="pill pill-green" style="font-size:10px;padding:2px 6px;">Live</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-panel" id="detail-panel">
+        <div class="detail-section" id="dp-left"></div>
+        <div class="detail-section" id="dp-right"></div>
+      </div>
+    </div>
+
+    <!-- SCORING TAB -->
+    <div class="tab-panel" id="tab-scoring">
+      <div class="scoring-layout">
+        <div class="scoring-left">
+          <div class="section-title" style="margin-bottom:4px;">Weighted Parameter Matrix</div>
+          <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:16px;font-family:var(--font-mono)">Modify parameter distributions to compute live pipeline viability</div>
+          <div id="weight-controls"></div>
+          <div style="border-top:0.5px solid var(--color-border-tertiary);padding-top:14px;margin-top:4px;">
+            <div style="font-size:13px;font-weight:700;margin-bottom:10px;">Top Calculated Targets Matrix</div>
+            <table class="score-table">
+              <thead>
+                <tr>
+                  <th>Rank</th><th>Partner Carrier</th><th>Domain</th><th>Computed Score</th><th>Funnel Stage</th>
+                </tr>
+              </thead>
+              <tbody id="score-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="scoring-right">
+          <div class="section-title" style="margin-bottom:4px;">Radar: Top 3 Alliance Profiles</div>
+          <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:12px;font-family:var(--font-mono)">Multi-dimensional structural capability overlap</div>
+          <div class="radar-container">
+            <canvas id="radarChart" role="img" aria-label="Radar chart comparing top 3 partners"></canvas>
+          </div>
+          <div id="radar-legend" style="display:flex;gap:16px;margin-top:12px;flex-wrap:wrap;font-size:11px;font-family:var(--font-mono)"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OUTREACH TAB -->
+    <div class="tab-panel" id="tab-outreach">
+      <div class="outreach-layout">
+        <div class="outreach-left">
+          <div class="section-title" style="margin-bottom:4px;">Trigger Outreach Asset Library</div>
+          <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:12px;font-family:var(--font-mono)">Personalization fields compiled dynamically inside pre-built templates</div>
+          <div class="template-selector" id="tmpl-selector"></div>
+          <div class="email-compose" id="email-preview"></div>
+        </div>
+        <div class="outreach-right">
+          <div class="section-title" style="margin-bottom:4px;">Personalization Variable Inputs</div>
+          <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:12px;font-family:var(--font-mono)">Inject text markers to preview email structures</div>
+          <div class="personalization-tags" id="ptags"></div>
+          <div style="border-top:0.5px solid var(--color-border-tertiary);padding-top:14px;margin-top:16px;">
+            <div style="font-size:13px;font-weight:700;margin-bottom:10px;">Standard 5-Touch Alliance Touchpoint Sequence</div>
+            <div id="sequence-steps"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FRAMEWORK TAB -->
+    <div class="tab-panel" id="tab-framework">
+      <div class="framework-layout">
+        <div style="margin-bottom:16px;">
+          <div class="section-title">Reusable Stage-Gated Alliance Playbook</div>
+          <div style="font-size:12px;color:var(--color-text-secondary);margin-top:4px;font-family:var(--font-mono)">Standardized, version-controlled standard operating procedure for B2B institutional partnerships</div>
+        </div>
+        <div id="framework-stages"></div>
+        <div style="margin-top:12px;">
+          <div style="font-size:13px;font-weight:700;margin-bottom:10px;">Core Reusable Deliverables Library</div>
+          <div class="deliverable-grid" id="deliverable-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const partners = [
+  {id:1,name:'Digit Insurance',type:'Insurance',stage:'Identified',fit:81,scores:{strategic:85,audience:80,channel:75,brand:82,tech:70,scale:90}},
+  {id:2,name:'Acko General',type:'Insurance',stage:'Identified',fit:75,scores:{strategic:78,audience:74,channel:70,brand:72,tech:80,scale:76}},
+  {id:3,name:'Navi Technologies',type:'Fintech',stage:'Identified',fit:68,scores:{strategic:72,audience:65,channel:68,brand:60,tech:82,scale:70}},
+  {id:4,name:'Keka HR',type:'HR Tech',stage:'Identified',fit:62,scores:{strategic:65,audience:70,channel:55,brand:58,tech:68,scale:60}},
+  {id:5,name:'Bajaj Allianz',type:'Insurance',stage:'Contacted',fit:88,scores:{strategic:90,audience:86,channel:88,brand:92,tech:72,scale:95}},
+  {id:6,name:'Razorpay',type:'Fintech',stage:'Contacted',fit:72,scores:{strategic:75,audience:70,channel:78,brand:80,tech:85,scale:74}},
+  {id:7,name:'Darwinbox',type:'HR Tech',stage:'Contacted',fit:65,scores:{strategic:68,audience:72,channel:60,brand:65,tech:70,scale:64}},
+  {id:8,name:'HDFC Ergo',type:'Insurance',stage:'In Discussion',fit:85,scores:{strategic:88,audience:84,channel:82,brand:90,tech:74,scale:92}},
+  {id:9,name:'Policybazaar',type:'Insurance',stage:'In Discussion',fit:79,scores:{strategic:82,audience:78,channel:85,brand:76,tech:70,scale:84}},
+  {id:10,name:'Groww',type:'Fintech',stage:'In Discussion',fit:71,scores:{strategic:74,audience:68,channel:72,brand:76,tech:80,scale:72}},
+  {id:11,name:'ICICI Lombard',type:'Insurance',stage:'Negotiating',fit:91,scores:{strategic:94,audience:90,channel:88,brand:95,tech:78,scale:98}},
+  {id:12,name:'Zoho Payroll',type:'HR Tech',stage:'Negotiating',fit:69,scores:{strategic:70,audience:74,channel:62,brand:68,tech:72,scale:66}},
+  {id:13,name:'Star Health',type:'Insurance',stage:'Active',fit:89,scores:{strategic:92,audience:88,channel:85,brand:90,tech:76,scale:94}},
+  {id:14,name:'PhonePe',type:'Fintech',stage:'Active',fit:83,scores:{strategic:86,audience:82,channel:88,brand:84,tech:90,scale:80}},
+];
+
+const dims = ['strategic','audience','channel','brand','tech','scale'];
+const dimLabels = {'strategic':'Strategic Fit','audience':'Audience Overlap','channel':'Channel Synergy','brand':'Brand Alignment','tech':'Tech Compatibility','scale':'Scale Potential'};
+const weights = {strategic:25,audience:20,channel:15,brand:15,tech:10,scale:15};
+
+const partnerDetails = {
+  1:{contact:'Jasmine Mehta, BD Lead',email:'j.mehta@godigit.com',phone:'+91 80 6750 xxxx',lastContact:'—',notes:'Strong match on health + property insurance; digital-first brand aligns with AxiTrust positioning. Referral intro via LinkedIn.',timeline:[{done:false,title:'Research & profile',date:'Jun 5'},{done:false,title:'LinkedIn connection',date:'—'},{done:false,title:'Intro email',date:'—'}]},
+  5:{contact:'Rohit Sinha, Corp Alliances',email:'r.sinha@bajajallianz.com',phone:'+91 20 6602 xxxx',lastContact:'Jun 3',notes:'Replied to intro email, requested one-pager. Decision cycle ~6 weeks. Prefers formal MOU before NDA.',timeline:[{done:true,title:'Research & profile',date:'May 28'},{done:true,title:'LinkedIn outreach',date:'May 30'},{done:true,title:'Intro email sent',date:'Jun 1'},{done:true,title:'Response received',date:'Jun 3'},{done:false,title:'One-pager sent',date:'Jun 8'},{done:false,title:'Discovery call',date:'Jun 12'}]},
+  8:{contact:'Anjali Desai, Strategy',email:'a.desai@hdfcergo.com',phone:'+91 22 6638 xxxx',lastContact:'Jun 6',notes:'Warm intro from Founder. In early scoping conversation. High interest in co-branded product for SME segment.',timeline:[{done:true,title:'Founder intro',date:'May 20'},{done:true,title:'Intro meeting (30 min)',date:'May 25'},{done:true,title:'Sent capability deck',date:'Jun 2'},{done:true,title:'Follow-up call',date:'Jun 6'},{done:false,title:'Term sheet review',date:'Jun 15'}]},
+  11:{contact:'Pradeep Nair, VP Alliances',email:'p.nair@icicilombard.com',phone:'+91 22 6196 xxxx',lastContact:'Jun 7',notes:'Most advanced conversation. Reviewing draft commercial terms. Revenue share model under discussion (3% of referred premium).',timeline:[{done:true,title:'Cold email (2nd touch)',date:'May 10'},{done:true,title:'Discovery call',date:'May 18'},{done:true,title:'Product demo',date:'May 28'},{done:true,title:'Commercial terms sent',date:'Jun 2'},{done:true,title:'Counter-proposal received',date:'Jun 7'},{done:false,title:'Negotiation meeting',date:'Jun 12'}]},
+  13:{contact:'Meera Krishnan, Partnerships',email:'m.krishnan@starhealth.com',phone:'+91 44 2828 xxxx',lastContact:'Jun 1',notes:'Live partnership. Co-branded health insurance referral product launched May 15. Monthly review call scheduled.',timeline:[{done:true,title:'Signed MOU',date:'Apr 10'},{done:true,title:'Technical integration',date:'Apr 25'},{done:true,title:'Soft launch',date:'May 1'},{done:true,title:'Full launch',date:'May 15'},{done:true,title:'30-day review',date:'Jun 1'},{done:false,title:'Q3 expansion discussion',date:'Jul 1'}]},
+};
+
+function getDefaultDetail(p) {
+  return {contact:'Not yet identified',email:'—',phone:'—',lastContact:'—',notes:'In research phase — no direct outreach initiated.',timeline:[{done:false,title:'Complete partner profile',date:'—'},{done:false,title:'Identify decision-maker',date:'—'},{done:false,title:'LinkedIn outreach',date:'—'}]};
+}
+
+let selectedPartner = null;
+
+function selectPartner(id) {
+  document.querySelectorAll('.partner-card').forEach(c => c.classList.remove('selected'));
+  const card = document.getElementById('pc-'+id);
+  const panel = document.getElementById('detail-panel');
+  if(selectedPartner === id) {
+    selectedPartner = null; panel.classList.remove('open'); return;
+  }
+  selectedPartner = id; card.classList.add('selected');
+  const p = partners.find(x=>x.id===id);
+  const d = partnerDetails[id] || getDefaultDetail(p);
+  const left = document.getElementById('dp-left');
+  const right = document.getElementById('dp-right');
+  left.innerHTML = `
+    <div class="detail-section-title">${p.name} — partner profile</div>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+      <div style="width:36px;height:36px;border-radius:6px;background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--accent);font-family:var(--font-mono);">${p.name.split(' ').map(w=>w[0]).slice(0,2).join('')}</div>
+      <div><div style="font-size:14px;font-weight:700;">${d.contact}</div><div style="font-size:11px;color:var(--color-text-secondary);font-family:var(--font-mono);">${p.type} · ${p.stage}</div></div>
+      <div style="margin-left:auto;font-size:20px;font-weight:700;color:var(--accent);font-family:var(--font-mono);">${p.fit}<span style="font-size:11px;color:var(--color-text-secondary);font-weight:400;">/100</span></div>
+    </div>
+    <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:14px;line-height:1.6;">${d.notes}</div>
+    <div class="score-grid">
+      ${dims.map(dim=>`<div class="score-item"><div class="score-item-label">${dimLabels[dim]}</div><div style="display:flex;align-items:center;gap:6px;"><div class="score-item-bar" style="flex:1;"><div class="score-item-fill" style="width:${p.scores[dim]}%;background:var(--accent)"></div></div><span class="score-item-val">${p.scores[dim]}</span></div></div>`).join('')}
+    </div>
+  `;
+  right.innerHTML = `
+    <div class="detail-section-title">Engagement timeline</div>
+    <div class="outreach-timeline">
+      ${d.timeline.map(t=>`<div class="timeline-item"><div class="timeline-dot ${t.done?'done':'pending'}"></div><div class="timeline-content"><div class="timeline-title">${t.title}</div><div class="timeline-date">${t.date}</div></div></div>`).join('')}
+    </div>
+  `;
+  panel.classList.add('open');
+  panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function buildWeightControls() {
+  const container = document.getElementById('weight-controls');
+  container.innerHTML = dims.map(d=>`
+    <div class="weight-row">
+      <div class="weight-label">${dimLabels[d]}</div>
+      <input type="range" class="weight-slider" min="0" max="40" step="1" value="${weights[d]}" id="w-${d}" oninput="updateWeight('${d}',this.value)">
+      <span class="weight-val" id="wv-${d}">${weights[d]}</span>
+    </div>`).join('');
+  renderScoreTable();
+}
+
+function updateWeight(dim, val) {
+  weights[dim] = parseInt(val);
+  document.getElementById('wv-'+dim).textContent = val;
+  renderScoreTable();
+  if(radarChartObj) radarChartObj.update();
+}
+
+function computeScore(p) {
+  const total = dims.reduce((s,d)=>s+weights[d],0)||1;
+  return Math.round(dims.reduce((s,d)=>s+(p.scores[d]*weights[d]),0)/total);
+}
+
+function updateWeight(dim, val) {
+  weights[dim] = parseInt(val);
+  document.getElementById('wv-'+dim).textContent = val;
+  renderScoreTable();
+  if(radarChartObj) {
+    const top3 = [...partners].sort((a,b)=>computeScore(b)-computeScore(a)).slice(0,3);
+    radarChartObj.data.datasets.forEach((ds, i) => {
+      ds.label = top3[i].name;
+      ds.data = dims.map(d => top3[i].scores[d]);
+    });
+    const legend = document.getElementById('radar-legend');
+    const colors = ['#1D9E75','#3266ad','#EF9F27'];
+    legend.innerHTML = top3.map((p,i)=>`<span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:${colors[i]};display:inline-block;"></span>${p.name}</span>`).join('');
+    radarChartObj.update();
+  }
+}
+
+function renderScoreTable() {
+  const ranked = [...partners].sort((a,b)=>computeScore(b)-computeScore(a));
+  const stageColors = {'Active':'pill-green','Negotiating':'pill-blue','In Discussion':'pill-amber','Contacted':'pill-gray','Identified':'pill-gray'};
+  document.getElementById('score-table-body').innerHTML = ranked.slice(0,6).map((p,i)=>{
+    const s = computeScore(p);
+    const bg = i===0?'var(--accent)':i===1?'rgba(58,138,232,0.8)':i===2?'var(--yellow)':'var(--color-background-primary)';
+    const border = i>2?'1px solid var(--color-border-tertiary)':'none';
+    const col = i<3?'#060b18':'var(--color-text-secondary)';
+    return `<tr>
+      <td><div class="rank-badge" style="background:${bg};color:${col};border:${border};">${i+1}</div></td>
+      <td style="font-weight:700;color:var(--color-text-primary);">${p.name}</td>
+      <td style="color:var(--color-text-secondary);font-family:var(--font-mono);font-size:11px;">${p.type}</td>
+      <td><strong style="color:var(--accent);font-family:var(--font-mono);font-size:14px;">${s}</strong></td>
+      <td><span class="pill ${stageColors[p.stage]}" style="font-size:10px;padding:2px 6px;">${p.stage}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+let radarChartObj = null;
+function buildRadar() {
+  const top3 = [...partners].sort((a,b)=>computeScore(b)-computeScore(a)).slice(0,3);
+  const colors = ['#00e0b8','#3266ad','#f5c842'];
+  const legend = document.getElementById('radar-legend');
+  legend.innerHTML = top3.map((p,i)=>`<span style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;border-radius:2px;background:${colors[i]};display:inline-block;"></span>${p.name}</span>`).join('');
+  radarChartObj = new Chart(document.getElementById('radarChart'),{
+    type:'radar',
+    data:{
+      labels:dims.map(d=>dimLabels[d]),
+      datasets: top3.map((p,i)=>({
+        label:p.name,
+        data:dims.map(d=>p.scores[d]),
+        borderColor:colors[i],
+        backgroundColor:colors[i]+'11',
+        borderWidth:1.5,
+        pointBackgroundColor:colors[i],
+        pointRadius:3,
+      }))
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{r:{min:50,max:100,ticks:{font:{size:9,family:'IBM Plex Mono'},stepSize:10,backdropColor:'transparent',color:'#7d96b4'},grid:{color:'rgba(28,46,76,0.5)'},angleLines:{color:'rgba(28,46,76,0.5)'},pointLabels:{font:{size:10,family:'Bricolage Grotesque'},color:'#dce8f5'}}}
+    }
+  });
+}
+
+const templates = [
+  {id:'cold',label:'Cold intro',subject:'Partnership opportunity — AxiTrust × [partner_name]',body:`Hi [contact_name],
+
+I'm reaching out from AxiTrust, a Gurugram-based <span class="highlight">[product_desc]</span> platform serving <span class="highlight">[customer_segment]</span> customers across India.
+
+We've been exploring a partnership with <span class="highlight">[partner_name]</span> specifically because of your <span class="highlight">[partner_strength]</span> — we believe there's a compelling co-distribution opportunity that could drive meaningful incremental revenue for both sides.
+
+In brief: AxiTrust can help you <span class="highlight">[value_for_partner]</span> while you help us reach new scale limits.
+
+Would you be open to a 20-minute call this week or next to explore fit?
+
+Warm regards,
+Divyanshu | AxiTrust Partnerships`},
+  {id:'warm',label:'Warm follow-up',subject:'Following up — AxiTrust partnership discussion',body:`Hi [contact_name],
+
+Following up on my note from last week — wanted to share a brief overview of what a <span class="highlight">[partner_name]</span> × AxiTrust partnership could look like.
+
+Given your focus on <span class="highlight">[partner_strength]</span>, we see three areas of immediate alignment:
+
+1. Real-time document orchestration sync
+2. Consolidated multi-channel risk mapping
+3. Automated referral arrangement clearing
+
+I've attached our core alliance playbook document. Happy to set up a call at your convenience.
+
+Best,
+Divyanshu`},
+  {id:'insurer',label:'Insurance co.',subject:'Co-distribution partnership — [partner_name] × AxiTrust',body:`Dear [contact_name],
+
+AxiTrust works with <span class="highlight">[customer_segment]</span> platforms and their end-consumers to simplify trust validation frameworks. We're exploring a co-branded referral partnership with select insurance providers where we facilitate introductions to pre-qualified accounts in exchange for a <span class="highlight">[rev_share_model]</span> revenue arrangement.
+
+For <span class="highlight">[partner_name]</span>, this could mean access to high-yield account networks with minimized upfront acquisition cost.
+
+We already have a live integration framework operational and the technical architecture is proven. I'd love 20 minutes to walk you through the model.
+
+Regards,
+Divyanshu | AxiTrust`},
+];
+
+let activeTmpl = 'cold';
+function buildOutreach() {
+  const sel = document.getElementById('tmpl-selector');
+  sel.innerHTML = templates.map(t=>`<button class="tmpl-btn ${t.id===activeTmpl?'active':''}" onclick="selectTemplate('${t.id}')">${t.label}</button>`).join('');
+  renderEmailPreview();
+  const ptagKeys = ['[contact_name]','[partner_name]','[product_desc]','[customer_segment]','[partner_strength]','[value_for_partner]','[rev_share_model]'];
+  const ptagDefaults = {'[contact_name]':'Pradeep Nair','[partner_name]':'ICICI Lombard','[product_desc]':'deep-vertical trust verification','[customer_segment]':'regulated enterprise BFSI','[partner_strength]':'extensive general insurance footprint','[value_for_partner]':'mitigate compliance penalty risk arrays','[rev_share_model]':'3% of referred premium volume'};
+  document.getElementById('ptags').innerHTML = ptagKeys.map(k=>`<div class="ptag-row"><div class="ptag-key">${k}</div><div class="ptag-val"><input value="${ptagDefaults[k]||''}" placeholder="Enter value..." oninput="renderEmailPreview()"></div></div>`).join('');
+  const seq = [{day:'Day 1',label:'LinkedIn connection request',channel:'LinkedIn',status:'done'},{day:'Day 3',label:'Intro email (cold trigger)',channel:'Email',status:'done'},{day:'Day 8',label:'Follow-up: alliance playbook attached',channel:'Email',status:'next'},{day:'Day 14',label:'LinkedIn message (2nd touch)',channel:'LinkedIn',status:'pending'},{day:'Day 21',label:'Final email: close loop sequence',channel:'Email',status:'pending'}];
+  document.getElementById('sequence-steps').innerHTML = seq.map(s=>`<div class="sequence-step"><div class="seq-day">${s.day}</div><div class="seq-label">${s.label}</div><div class="seq-channel">${s.channel}</div><div class="seq-status ${s.status}"></div></div>`).join('');
+}
+
+function selectTemplate(id) { activeTmpl=id; buildOutreach(); }
+
+function renderEmailPreview() {
+  const tmpl = templates.find(t=>t.id===activeTmpl);
+  const inputs = document.querySelectorAll('#ptags .ptag-val input');
+  const keys = ['[contact_name]','[partner_name]','[product_desc]','[customer_segment]','[partner_strength]','[value_for_partner]','[rev_share_model]'];
+  let body = tmpl.body;
+  inputs.forEach((inp,i)=>{ if(keys[i]&&inp.value) body=body.split(keys[i]).join('<span class="highlight">'+inp.value+'</span>'); });
+  document.getElementById('email-preview').innerHTML = `
+    <div class="email-field"><div class="email-field-label">To</div><div class="email-field-value">${document.querySelector('#ptags .ptag-val input')?.value||'[contact_name]'} · ${(document.querySelectorAll('#ptags .ptag-val input')[1])?.value||'[partner_name]'}</div></div>
+    <div class="email-field"><div class="email-field-label">Subject</div><div class="email-field-value">${tmpl.subject.replace(/\[partner_name\]/g,(document.querySelectorAll('#ptags .ptag-val input')[1])?.value||'[partner_name]')}</div></div>
+    <div class="email-body">${body.replace(/\n/g,'<br>')}</div>
+  `;
+}
+
+const stages = [
+  {num:1,color:'rgba(0, 224, 184, 0.14)',tcolor:'#00e0b8',title:'Partner Universe Mapping',duration:'Weeks 1–2',items:['Define target partner criteria based on transaction velocity and regulatory pressure profiles','Compile prioritized long-list of 50+ enterprise insurers, InsurTech distributors, and payroll platforms','Score long-list items using our 6-dimension weighted strategic index matrix','Isolate high-yield shortlist profiles for active connection sprint phases']},
+  {num:2,color:'rgba(58, 138, 232, 0.14)',tcolor:'#3a8ae8',title:'Tiering & Prioritisation',duration:'Week 2',items:['Tier 1 (Priority Target): Core fit index score ≥80, executive decision-maker mapped','Tier 2 (Nurture Channel): Score 60–79, extended procurement parameters tracking','Tier 3 (Opportunistic): Monitor profile shifts for future strategic compatibility','Map resource distribution allocations and client response timelines across tiers']},
+  {num:3,color:'rgba(245, 200, 66, 0.14)',tcolor:'#f5c842',title:'Outreach & Discovery',duration:'Weeks 2–4',items:['Deploy standard 5-touch orchestration workflow: LinkedIn parallel touchpoints ↔ email chains','Incorporate dynamic value markers tailored to active regulatory show-cause triggers','Monitor outreach analytics, conversion indicators, and response loop quality indicators','Secure 20-minute alignment discovery calls to establish programmatic enterprise fit']},
+  {num:4,color:'rgba(255, 92, 54, 0.14)',tcolor:'#ff5c36',title:'Negotiation & Term Setting',duration:'Weeks 4–6',items:['Co-engineer commercial agreements mapping out transparent revenue-share metrics (3% referred premium)','Deploy pre-built alignment documentation scripts to resolve corporate compliance barriers','Facilitate legal screening review processes for operational NDA / commercial MOU blocks','Define pilot sandbox scope, testing duration rules, and key performance metric targets']},
+  {num:5,color:'rgba(19, 158, 114, 0.14)',tcolor:'#139e72',title:'Onboarding & Launch',duration:'Weeks 6–8',items:['Execute structural technical integration loops: validation endpoints, tracking parameters','Finalize formal legal execution on standardized heads of agreement documentation','Trigger system soft launch protocols to run reference tests on live transaction processing loops','Equip customer success structures with tailored partner parameter playbooks']},
+  {num:6,color:'rgba(83, 74, 183, 0.14)',tcolor:'#534ab7',title:'Ongoing Management',duration:'Recurring',items:['Facilitate scheduled monthly partner performance sync audits and escalation tracking runs','Coordinate strategic Quarterly Business Reviews (QBRs) for Tier-1 enterprise alliances','Deploy automated satisfaction metrics to index relationship health indices','Uncover deep integration expansion opportunities to maximize multi-line account value']},
+];
+
+function buildFramework() {
+  document.getElementById('framework-stages').innerHTML = stages.map((s,i)=>`
+    <div class="framework-stage">
+      <div class="framework-stage-header" onclick="toggleStage(${i})">
+        <div class="stage-num" style="background:${s.color};color:${s.tcolor};">${s.num}</div>
+        <div class="stage-title">${s.title}</div>
+        <div class="stage-duration">${s.duration}</div>
+        <div class="stage-expand" id="se-${i}">▼</div>
+      </div>
+      <div class="stage-body" id="sb-${i}">
+        <ul>${s.items.map(it=>`<li>${it}</li>`).join('')}</ul>
+      </div>
+    </div>
+  `).join('');
+  const deliverables = [
+    {icon:'📊',title:'Partner scorecard template',desc:'6-dimension weighted scoring dashboard built to evaluate target carrier alignment speeds'},
+    {icon:'✉️',title:'Outreach sequence kit',desc:'Multi-touch communication strategy linking email templates with automated tracking touchpoints'},
+    {icon:'📈',title:'Pipeline CRM tracker',desc:'Stage-gated tracking layout monitoring accounts from initial identification to live integration'},
+    {icon:'📄',title:'Partnership MOU template',desc:'Standardized heads of agreement blueprint covering data boundaries and revenue splits'},
+    {icon:'💼',title:'Partner brief one-pager',desc:'Polished overview layout detailing AxiTrust verification advantages for executive review'},
+    {icon:'🔄',title:'Partner review playbook',desc:'Operational structure for scheduling relationship checkups and tracking platform SLAs'},
+  ];
+  document.getElementById('deliverable-grid').innerHTML = deliverables.map(d=>`
+    <div class="deliverable-card">
+      <div class="deliverable-icon">${d.icon}</div>
+      <div class="deliverable-title">${d.title}</div>
+      <div class="deliverable-desc">${d.desc}</div>
+    </div>`).join('');
+}
+
+function toggleStage(i) {
+  const body = document.getElementById('sb-'+i);
+  const icon = document.getElementById('se-'+i);
+  const open = body.classList.toggle('open');
+  icon.style.transform = open ? 'rotate(180deg)' : '';
+  icon.style.color = open ? 'var(--accent)' : 'var(--color-text-secondary)';
+}
+
+buildWeightControls();
+buildOutreach();
+buildFramework();
+buildRadar();
+</script>
+</body>
+</html>
